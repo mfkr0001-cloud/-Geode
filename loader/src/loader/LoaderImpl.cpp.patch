@@ -1,0 +1,14 @@
+diff --git a/loader/src/loader/LoaderImpl.cpp b/loader/src/loader/LoaderImpl.cpp
+--- a/loader/src/loader/LoaderImpl.cpp
++++ b/loader/src/loader/LoaderImpl.cpp
+@@ -1,0 +1,0 @@
+@@
+-    std::filesystem::remove_all(tempDir, ec);
+-    if (ec) {
++    std::filesystem::remove_all(tempDir, ec);
++    // The directory may already be absent (for example, after another cleanup).
++    // Treat that case as successful cleanup; preserve all other filesystem errors.
++    if (ec && ec != std::errc::no_such_file_or_directory) {
+         auto message = formatSystemError(ec.value());
+         return Err("Unable to delete temp dir: " + message GEODE_WINDOWS( + " Try <cg>restarting your PC</c> to fix the issue."));
+     }
